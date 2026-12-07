@@ -1,0 +1,19 @@
+{
+  "rules": [
+    {"id":"archive-baseline","bucket":"archive","key":"*","days":90},
+    {"id":"billing-extended","bucket":"archive","key":"billing/*","days":365},
+    {"id":"tmp-cleanup","bucket":"scratch","key":"tmp/*","days":30}
+  ],
+  "holds": [
+    {"id":"contract-review","bucket":"archive","key":"contracts/*","start":"2026-07-01"},
+    {"id":"closed-inquiry","bucket":"archive","key":"reports/2025-*","start":"2026-01-01","released":"2026-09-30"}
+  ],
+  "objects": [
+    {"id":"closed","bucket":"archive","key":"reports/2025-summary.csv","created":"2026-01-01"},
+    {"id":"retained","bucket":"archive","key":"billing/quarter.csv","created":"2026-07-01"},
+    {"id":"hold","bucket":"archive","key":"contracts/draft.txt","created":"2026-01-01"},
+    {"id":"uncovered","bucket":"scratch","key":"imports/unknown.csv","created":"2026-08-01"},
+    {"id":"future","bucket":"archive","key":"reports/future.csv","created":"2026-10-01"},
+    {"id":"exact","bucket":"scratch","key":"tmp/batch.log","created":"2026-08-31"}
+  ]
+}
